@@ -8,7 +8,7 @@ import rars.riscv.hardware.FloatingPointRegisterFile;
 import rars.riscv.hardware.RegisterFile;
 import rars.riscv.AbstractSyscall;
 
-import javax.swing.*;
+import rars.util.Dialogs;
 
 /*
 Copyright (c) 2003-2008,  Pete Sanderson and Kenneth Vollmar
@@ -71,9 +71,9 @@ public class SyscallMessageDialogDouble extends AbstractSyscall {
             throw new ExitingException(statement, e);
         }
 
-        JOptionPane.showMessageDialog(null,
+        Dialogs.showMessageDialog(null,
                 message + Double.longBitsToDouble(FloatingPointRegisterFile.getValueLong(10)),
                 null,
-                JOptionPane.INFORMATION_MESSAGE);
+                Dialogs.INFORMATION_MESSAGE);
     }
 }
