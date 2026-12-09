@@ -100,7 +100,13 @@ export interface SyscallRef {
   outputs: string
 }
 
+export interface DirectiveRef {
+  name: string
+  description: string
+}
+
 export interface Reference {
   instructions: InstructionRef[]
   syscalls: SyscallRef[]
+  directives: DirectiveRef[]
 }

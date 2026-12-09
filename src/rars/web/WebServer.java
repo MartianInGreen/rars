@@ -120,6 +120,22 @@ public class WebServer {
         return true;
     }
 
+    /** Help pages shipped with the simulator (src/help), keyed by the topic name used in the UI. */
+    private static final Map<String, String> HELP_TOPICS = new LinkedHashMap<>();
+    static {
+        String[][] t = {{"intro", "Intro"}, {"ide", "IDE"}, {"debugging", "Debugging"}, {"tools", "Tools"},
+                {"command", "Command"}, {"limits", "Limits"}, {"history", "History"},
+                {"exceptions", "ExceptionsHelp"}, {"macros", "MacrosHelp"}, {"syscall-notes", "SyscallHelpConclusion"},
+                {"bugs", "BugReportingHelp"}, {"acknowledgements", "Acknowledgements"}};
+        for (String[] e : t) HELP_TOPICS.put(e[0], e[1] + ".html");
+    }
+
+    private static String readHelp(String file) throws IOException {
+        try (InputStream in = WebServer.class.getResourceAsStream("/help/" + file)) {
+            return in == null ? null : new String(in.readAllBytes(), StandardCharsets.UTF_8);
+        }
+    }
+
     private void api(HttpExchange ex, String route) throws IOException {
         String method = ex.getRequestMethod();
         Map<String, String> q = query(ex.getRequestURI().getRawQuery());
@@ -159,6 +175,16 @@ public class WebServer {
                 case "POST /reset": result = session.reset(); break;
                 case "POST /input": result = session.sendInput(str(body.get("text")), longOf(body.get("since"), 0)); break;
                 default:
+                    if (method.equals("GET") && route.startsWith("/help/")) {
+                        String file = HELP_TOPICS.get(route.substring("/help/".length()));
+                        String html = file == null ? null : readHelp(file);
+                        if (html == null) {
+                            send(ex, 404, Json.obj("error", "No such help topic"));
+                            return;
+                        }
+                        result = Json.obj("html", html);
+                        break;
+                    }
                     if (method.equals("GET") && route.startsWith("/examples/")) {
                         result = readExample(route.substring("/examples/".length()));
                         if (result == null) {

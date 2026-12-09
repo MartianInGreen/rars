@@ -516,7 +516,11 @@ public class Session implements Observer {
                 sys.add(Json.obj("number", s.getNumber(), "name", s.getName(), "description", s.getDescription(),
                         "inputs", s.getInputs(), "outputs", s.getOutputs()));
             }
-            return Json.obj("instructions", ins, "syscalls", sys);
+            List<Object> dirs = new ArrayList<>();
+            for (rars.assembler.Directives d : rars.assembler.Directives.getDirectiveList()) {
+                dirs.add(Json.obj("name", d.toString(), "description", d.getDescription()));
+            }
+            return Json.obj("instructions", ins, "syscalls", sys, "directives", dirs);
         }
     }
 

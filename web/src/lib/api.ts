@@ -30,6 +30,7 @@ async function call<T>(method: 'GET' | 'POST', path: string, body?: unknown): Pr
 export const api = {
   info: () => call<{ version: string; options: Options }>('GET', '/info'),
   reference: () => call<Reference>('GET', '/reference'),
+  help: (topic: string) => call<{ html: string }>('GET', `/help/${encodeURIComponent(topic)}`),
   examples: () => call<string[]>('GET', '/examples'),
   example: (name: string) =>
     call<{ name: string; source: string }>('GET', `/examples/${encodeURIComponent(name)}`),

@@ -33,7 +33,7 @@ import {
 import { Kbd } from '@/components/ui/kbd'
 import { Separator } from '@/components/ui/separator'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
-import { ReferenceDialog } from '@/components/reference-dialog'
+import { HelpDialog } from '@/components/help-dialog'
 import { SettingsDialog } from '@/components/settings-dialog'
 import { useSimulator } from '@/hooks/use-simulator'
 import { api } from '@/lib/api'
@@ -202,7 +202,7 @@ export function Toolbar() {
       <ToolButton icon={RotateCcw} label="Reset" shortcut="F6" onClick={() => void sim.reset()} disabled={running || !loaded} />
 
       <div className="ml-auto flex items-center gap-1">
-        <ReferenceDialog />
+        <HelpDialog />
         <SettingsDialog />
         <Tooltip>
           <TooltipTrigger
