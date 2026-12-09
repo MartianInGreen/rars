@@ -16,20 +16,33 @@ an effective development environment for people getting started with RISC-V.
 
 ## Web UI
 
-RARS also ships a browser front end (React + shadcn/ui) on top of the same Java simulator:
+RARS also ships a modern browser front end (React + shadcn/ui) on top of the same Java simulator, so programs
+run on the exact same engine as the desktop app.
+
+![Screenshot of the web UI](screenshot.png)
 
 ```
-./run-web.sh            # builds rars.jar and web/dist if needed, then serves http://127.0.0.1:8080
+./run-web.sh                      # builds rars.jar and web/dist if needed, then serves http://127.0.0.1:8080
 ./run-web.sh --port 9000
+./run-web.sh --host 0.0.0.0 --allow-host my-host.example.com   # behind a reverse proxy / public URL
 ```
 
-Features: syntax-highlighted editor with breakpoints, assemble / run / step / step back / pause / stop,
-register (integer, float, CSR) and memory views with change highlighting, text-segment listing,
-interactive console input for the read syscalls, RV32/RV64 and assembler settings, and an instruction and
-syscall reference. Shortcuts: F3 assemble, F5 run, F6 reset, F7 step, F8 step back, F9 pause, F10 stop.
+Features:
+
+  - Syntax-highlighted editor with error markers, breakpoints, example programs, open/save, light and dark theme
+  - Assemble / run / step / step back / pause / stop / reset
+  - Register views (integer, float, CSR) and memory view with change highlighting
+  - Execute tab with addresses, machine code, basic (expanded) instructions and the original source
+  - Interactive console for the read syscalls
+  - RV32/RV64 and assembler settings
+  - Built-in Help: quick start, debugging guide, searchable instruction, directive and syscall reference, bundled docs and an About page
+
+Shortcuts: F3 assemble, F5 run, F6 reset, F7 step, F8 step back, F9 pause, F10 stop.
 
 The server binds to localhost only by default. Programs can use the file syscalls, so do not expose it to
-untrusted users. Requires Java 11+ and Node 20+ (for building the UI).
+untrusted users. When served under another hostname, pass it with `--allow-host` (the server rejects requests whose
+`Origin` does not match). Requires Java 11+ and Node 20+ (for building the UI). For UI development run
+`cd web && npm run dev` (proxies `/api` to a server on port 8080).
 
 ## Documentation
 
@@ -44,10 +57,6 @@ The latest stable release can be found [here](https://github.com/TheThirdOne/rar
 Alternatively, if you wish to make your own jar and/or modify the code, you
 should clone the repo with `git clone https://github.com/TheThirdOne/rars --recursive`.
 Running the script `./build-jar.sh` on a Unix system will build `rars.jar`.
-
-## Screenshot
-
-![Screenshot of sample program](screenshot.png)
 
 ## Changes from MARS 4.5
 
