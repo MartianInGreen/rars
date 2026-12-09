@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTheme } from 'next-themes'
 import {
-  Cpu,
   FileCode2,
   FilePlus2,
   FolderOpen,
@@ -33,6 +32,7 @@ import {
 import { Kbd } from '@/components/ui/kbd'
 import { Separator } from '@/components/ui/separator'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import { Logo } from '@/components/logo'
 import { HelpDialog } from '@/components/help-dialog'
 import { SettingsDialog } from '@/components/settings-dialog'
 import { useSimulator } from '@/hooks/use-simulator'
@@ -113,9 +113,7 @@ export function Toolbar() {
   return (
     <header className="flex h-12 shrink-0 items-center gap-1 border-b bg-card px-2">
       <div className="mr-2 flex items-center gap-2 pl-1">
-        <div className="flex size-7 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-          <Cpu className="size-4" />
-        </div>
+        <Logo className="size-7" />
         <span className="font-semibold tracking-tight">RARS</span>
       </div>
 

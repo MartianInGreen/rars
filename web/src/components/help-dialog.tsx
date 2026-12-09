@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
-import { BookOpen, Bug, Cog, FileText, Hammer, Heart, History, Layers, ListTree, Rocket, Search, Terminal, TriangleAlert, Wrench, Zap } from 'lucide-react'
+import { BookOpen, Bug, Info, Cog, FileText, Hammer, Heart, History, Layers, ListTree, Rocket, Search, Terminal, TriangleAlert, Wrench, Zap } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
+import { Logo } from '@/components/logo'
 import { Kbd } from '@/components/ui/kbd'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { api } from '@/lib/api'
@@ -161,12 +162,53 @@ const Debugging = (
   </Page>
 )
 
+function About() {
+  const [version, setVersion] = useState<string | null>(null)
+  useEffect(() => {
+    api.info().then((i) => setVersion(i.version)).catch(() => {})
+  }, [])
+  return (
+  <Page title="About" lead="A browser interface for RARS — the RISC-V Assembler and Runtime Simulator.">
+    <div className="my-4 flex items-center gap-4 rounded-lg border bg-muted/40 p-4">
+      <Logo className="size-16 shrink-0" />
+      <div>
+        <p className="text-lg font-semibold">RARS Web</p>
+        <p className="text-sm text-muted-foreground">Simulator version {version ?? '…'} · React + shadcn/ui front end</p>
+      </div>
+    </div>
+    <h2>What this is</h2>
+    <p>
+      This UI runs in the browser while the simulation itself is the original Java backend: your program is assembled and executed by the same
+      RARS engine as the desktop app, and the page talks to it over a small local HTTP API.
+    </p>
+    <h2>Links</h2>
+    <ul>
+      <li><a href="https://github.com/MartianInGreen/rars/tree/web-ui">This web UI — source and issues</a></li>
+      <li><a href="https://github.com/TheThirdOne/rars">RARS — the original simulator</a></li>
+      <li><a href="https://github.com/TheThirdOne/rars/wiki">RARS wiki</a></li>
+      <li><a href="https://riscv.org/technical/specifications/">RISC-V specifications</a></li>
+    </ul>
+    <h2>Credits &amp; license</h2>
+    <p>
+      RARS is developed by Benjamin Landers and contributors, and is based on MARS by Pete Sanderson and Kenneth Vollmar
+      (Copyright © 2003–2013). Both are released under the MIT License. See Acknowledgements for the full list of contributors.
+    </p>
+    <h2>Running it yourself</h2>
+    <pre>{`./run-web.sh --port 8080
+# behind a reverse proxy / public URL:
+./run-web.sh --allow-host my-host.example.com`}</pre>
+    <p>The simulator can read and write files on the machine it runs on (file ecalls), so don&apos;t expose it to people you don&apos;t trust.</p>
+  </Page>
+  )
+}
+
 type Entry = { id: string; label: string; icon: typeof BookOpen; group: string; node?: ReactNode; doc?: string }
 
 const ENTRIES: Entry[] = [
   { id: 'quick', label: 'Quick start', icon: Rocket, group: 'Guide', node: QuickStart },
   { id: 'concepts', label: 'Programs & ecalls', icon: Layers, group: 'Guide', node: Concepts },
-  { id: 'intro', label: 'About RARS', icon: BookOpen, group: 'Guide', doc: 'intro' },
+  { id: 'about', label: 'About', icon: Info, group: 'Guide', node: <About /> },
+  { id: 'intro', label: 'Original intro', icon: BookOpen, group: 'Guide', doc: 'intro' },
   { id: 'debugging', label: 'Debugging', icon: Bug, group: 'Guide', node: Debugging },
   { id: 'macros', label: 'Macros', icon: Wrench, group: 'Guide', doc: 'macros' },
   { id: 'exceptions', label: 'Exceptions', icon: TriangleAlert, group: 'Guide', doc: 'exceptions' },
