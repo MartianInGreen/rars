@@ -5,7 +5,7 @@ import rars.ProgramStatement;
 import rars.riscv.AbstractSyscall;
 import rars.riscv.hardware.FloatingPointRegisterFile;
 
-import javax.swing.*;
+import rars.util.Dialogs;
 
 /*
 Copyright (c) 2003-2008,  Pete Sanderson and Kenneth Vollmar
@@ -46,9 +46,9 @@ public class SyscallMessageDialogFloat extends AbstractSyscall {
         String message = NullString.get(statement);
 
         // Display the dialog.
-        JOptionPane.showMessageDialog(null,
+        Dialogs.showMessageDialog(null,
                 message + Float.toString(FloatingPointRegisterFile.getFloatFromRegister("fa1")),
                 null,
-                JOptionPane.INFORMATION_MESSAGE);
+                Dialogs.INFORMATION_MESSAGE);
     }
 }

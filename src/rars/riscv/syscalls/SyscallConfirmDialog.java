@@ -5,7 +5,7 @@ import rars.ProgramStatement;
 import rars.riscv.AbstractSyscall;
 import rars.riscv.hardware.RegisterFile;
 
-import javax.swing.*;
+import rars.util.Dialogs;
 
 /*
 Copyright (c) 2003-2008,  Pete Sanderson and Kenneth Vollmar
@@ -44,9 +44,9 @@ public class SyscallConfirmDialog extends AbstractSyscall {
 
     public void simulate(ProgramStatement statement) throws ExitingException {
         String message = NullString.get(statement);
-        int result = JOptionPane.showConfirmDialog(null, message);
-        if (result == JOptionPane.CLOSED_OPTION) {
-            result = JOptionPane.CANCEL_OPTION;
+        int result = Dialogs.showConfirmDialog(null, message);
+        if (result == Dialogs.CLOSED_OPTION) {
+            result = Dialogs.CANCEL_OPTION;
         }
         RegisterFile.updateRegister("a0", result);
     }

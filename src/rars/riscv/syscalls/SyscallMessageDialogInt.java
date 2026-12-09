@@ -5,7 +5,7 @@ import rars.ProgramStatement;
 import rars.riscv.AbstractSyscall;
 import rars.riscv.hardware.RegisterFile;
 
-import javax.swing.*;
+import rars.util.Dialogs;
 
 /*
 Copyright (c) 2003-2008,  Pete Sanderson and Kenneth Vollmar
@@ -46,9 +46,9 @@ public class SyscallMessageDialogInt extends AbstractSyscall {
         String message = NullString.get(statement);
 
         // Display the dialog.
-        JOptionPane.showMessageDialog(null,
+        Dialogs.showMessageDialog(null,
                 message + Integer.toString(RegisterFile.getValue("a1")),
                 null,
-                JOptionPane.INFORMATION_MESSAGE);
+                Dialogs.INFORMATION_MESSAGE);
     }
 }

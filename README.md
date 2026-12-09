@@ -14,6 +14,23 @@ an effective development environment for people getting started with RISC-V.
     intermediate steps
   - Multifile assembly using either files open or a directory
 
+## Web UI
+
+RARS also ships a browser front end (React + shadcn/ui) on top of the same Java simulator:
+
+```
+./run-web.sh            # builds rars.jar and web/dist if needed, then serves http://127.0.0.1:8080
+./run-web.sh --port 9000
+```
+
+Features: syntax-highlighted editor with breakpoints, assemble / run / step / step back / pause / stop,
+register (integer, float, CSR) and memory views with change highlighting, text-segment listing,
+interactive console input for the read syscalls, RV32/RV64 and assembler settings, and an instruction and
+syscall reference. Shortcuts: F3 assemble, F5 run, F6 reset, F7 step, F8 step back, F9 pause, F10 stop.
+
+The server binds to localhost only by default. Programs can use the file syscalls, so do not expose it to
+untrusted users. Requires Java 11+ and Node 20+ (for building the UI).
+
 ## Documentation
 
 Documentation for supported [instructions](https://github.com/TheThirdOne/rars/wiki/Supported-Instructions), [system calls](https://github.com/TheThirdOne/rars/wiki/Environment-Calls), [assembler directives](https://github.com/TheThirdOne/rars/wiki/Assembler-Directives) and more can be found on the [wiki](https://github.com/TheThirdOne/rars/wiki). Documentation included in the download can be accessed via the help menu. 
