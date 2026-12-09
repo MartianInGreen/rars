@@ -40,19 +40,22 @@ public class WebServer {
         String host = "127.0.0.1";
         String staticPath = "web/dist";
         String examples = "examples";
+        List<String> publicHosts = new ArrayList<>();
         for (int i = 0; i < args.length; i++) {
             switch (args[i]) {
                 case "--port": port = Integer.parseInt(args[++i]); break;
                 case "--host": host = args[++i]; break;
                 case "--static": staticPath = args[++i]; break;
                 case "--examples": examples = args[++i]; break;
+                case "--allow-host": publicHosts.add(args[++i]); break;
                 default:
                     System.err.println("Unknown option " + args[i]);
-                    System.err.println("Usage: WebServer [--port N] [--host H] [--static DIR] [--examples DIR]");
+                    System.err.println("Usage: WebServer [--port N] [--host H] [--static DIR] [--examples DIR] [--allow-host HOST[:PORT]]...");
                     System.exit(2);
             }
         }
         WebServer ws = new WebServer(Paths.get(staticPath), Paths.get(examples), host);
+        ws.allowedHosts.addAll(publicHosts);
         HttpServer server = HttpServer.create(new InetSocketAddress(host, port), 0);
         server.createContext("/", ws::handle);
         server.setExecutor(Executors.newCachedThreadPool());
@@ -98,7 +101,11 @@ public class WebServer {
         String origin = ex.getRequestHeaders().getFirst("Origin");
         if (origin != null) {
             String originHost = URI.create(origin).getAuthority();
-            if (originHost == null || !originHost.equals(hostHeader)) {
+            // behind a reverse proxy (e.g. instabox) the Host header may be rewritten; the proxy's
+            // X-Forwarded-Host is trustworthy here since browsers cannot set it cross-site without a preflight
+            String fwd = ex.getRequestHeaders().getFirst("X-Forwarded-Host");
+            boolean ok = originHost != null && (originHost.equals(hostHeader) || originHost.equals(fwd) || allowedHosts.contains(originHost));
+            if (!ok) {
                 send(ex, 403, Json.obj("error", "Cross-origin requests are not allowed"));
                 return false;
             }
